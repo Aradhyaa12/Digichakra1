@@ -1,0 +1,416 @@
+<!-- index.html
+DigiChakra360 - Enhanced Interactive Landing (HTML + CSS + JS)
+Save and open in a browser. Images are Unsplash placeholders (public).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DigiChakra360 — 3-Day Free Trial</title>
+  <meta name="description" content="Try DigiChakra360 free for 3 days — strategy, execution, and measurable growth."/>
+  <style>
+    /* ---------- Variables & Reset ---------- */
+    :root{
+      --bg:#0b0b12;
+      --card:#0f1724;
+      --muted:#9aa4bd;
+      --accent1:#6a11cb; /* purple */
+      --accent2:#ff416c; /* pink */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef8;background:linear-gradient(180deg,#04050a 0%, #071025 100%);}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ---------- Progress bar ---------- */
+    #progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0;z-index:9999;box-shadow:0 4px 18px rgba(106,17,203,0.12)}
+
+    /* ---------- Header ---------- */
+    header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg, rgba(10,12,20,0.6), rgba(10,12,20,0.5));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:var(--muted);font-weight:600;font-size:14px;text-decoration:none}
+    .cta-small{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(106,17,203,0.12)}
+
+    /* ---------- Hero ---------- */
+    .hero{padding:86px 20px 64px}
+    .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center;max-width:var(--maxw);margin:0 auto}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent2);font-size:13px;margin-bottom:12px}
+    h1{font-family:Inter,system-ui;font-size:40px;line-height:1.03;margin:0 0 14px;color:linear-gradient(90deg,var(--accent1),var(--accent2));}
+    .hero p{color:var(--muted);margin:0 0 20px;font-size:16px;max-width:620px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;padding:12px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:0 12px 40px rgba(106,17,203,0.14)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 16px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* hero card */
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 20px 50px rgba(2,6,23,0.6);overflow:hidden}
+    .mock-visual{height:320px;border-radius:10px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:18px;color:white}
+    .mock-visual .stats{display:flex;gap:8px}
+    .pill{background:rgba(0,0,0,0.22);padding:8px 10px;border-radius:999px;font-weight:700;font-size:13px}
+
+    /* ---------- Benefits / Features ---------- */
+    .section{padding:56px 20px}
+    .cards{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,6,23,0.55);display:flex;flex-direction:column;gap:12px;min-height:220px}
+    .card h3{margin:0;font-size:18px;color:#eaf3ff}
+    .card p{margin:0;color:var(--muted);line-height:1.55}
+
+    .card .imgwrap{height:120px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 80px rgba(10,10,10,0.18)}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .6s ease}
+    .card img:hover{transform:scale(1.06)}
+
+    /* ---------- Brand Stats (Counters) ---------- */
+    .statswrap{max-width:var(--maxw);margin:34px auto 0;display:flex;gap:20px;justify-content:space-between;align-items:center}
+    .stat{flex:1;background:linear-gradient(90deg, rgba(106,17,203,0.12), rgba(255,65,108,0.06));padding:22px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+    .stat h4{font-size:28px;margin:0;font-weight:800}
+    .stat p{color:var(--muted);margin-top:8px}
+
+    /* ---------- Parallax & Funnel reminder ---------- */
+    .parallax{margin:40px 0;border-radius:12px;overflow:hidden;background-attachment:fixed}
+    .parallax .panel{height:260px;background-image:url('https://images.unsplash.com/photo-1508385082359-fd2b5b6f93c2');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:700;text-shadow:0 6px 30px rgba(2,6,23,0.6)}
+
+    /* ---------- CTA Section & Signup ---------- */
+    .cta-section{padding:46px 20px;background:linear-gradient(90deg, rgba(106,17,203,0.06), rgba(255,65,108,0.03));border-top:1px solid rgba(255,255,255,0.02)}
+    .cta-box{max-width:980px;margin:0 auto;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:26px;border-radius:14px;display:flex;gap:16px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,0.03)}
+    .cta-left{max-width:60%}
+    .cta-left h3{margin:0;font-size:22px}
+    .cta-left p{margin:6px 0 0;color:var(--muted)}
+    .cta-form{display:flex;gap:10px;align-items:center}
+    input[type="email"]{padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf3ff;min-width:240px}
+    .small-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+    /* ---------- Floating CTA ---------- */
+    .floating-cta{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;padding:14px 16px;border-radius:999px;box-shadow:0 20px 50px rgba(106,17,203,0.18);display:none;align-items:center;gap:10px;z-index:2000;cursor:pointer}
+    .floating-cta span{font-weight:700}
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:3000}
+    .modal{background:linear-gradient(180deg,#071026,#0b1220);padding:24px;border-radius:12px;min-width:320px;color:white;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(2,6,23,0.7);text-align:center}
+    .modal h3{margin:0 0 10px}
+    .modal p{color:var(--muted);margin-bottom:16px}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:980px){
+      .hero-grid{grid-template-columns:1fr; padding-top:24px}
+      .cards{grid-template-columns:1fr}
+      .statswrap{flex-direction:column}
+      .cta-box{flex-direction:column;align-items:flex-start}
+      .cta-left{max-width:100%}
+      input[type="email"]{min-width:unset;width:100%}
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Progress bar -->
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <div class="logo">DC</div>
+        <div>
+          <div style="font-weight:700">DigiChakra360</div>
+          <div style="font-size:12px;color:var(--muted)">Strategy • Execution • Results</div>
+        </div>
+      </div>
+      <div class="navlinks" aria-hidden="false">
+        <a href="#features">How it works</a>
+        <a href="#stats">Proof</a>
+        <button class="cta-small" onclick="scrollToCTASimple()">Start Free 3-Day Trial</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">FREE · 3-DAY TRIAL</span>
+        <h1 id="hero-title">Cut through the noise. Grow fast with a focused 3-day sprint.</h1>
+        <p>
+          Most marketing noise wastes budget. DigiChakra360 runs a targeted, measurable 3-day growth sprint:
+          quick audit, high-impact execution, and immediate metrics you can act on. No credit card — just results.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="openForm('hero')">Claim My Free 3-Day Trial</button>
+          <button class="btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See the Plan</button>
+        </div>
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">⚡ Limited slots each week • 🔒 Your data is safe</div>
+      </div>
+
+      <aside class="hero-card" aria-hidden="true">
+        <div class="mock-visual" style="background-image:url('https://images.unsplash.com/photo-1549747459-4d87c3b6c5b2?q=80&w=1400&auto=format&fit=crop&s=1');">
+          <div>
+            <div style="font-weight:800;font-size:16px">Growth Sprint Preview</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.9)">Analytics · Ads · Creative · SEO</div>
+          </div>
+          <div class="stats">
+            <div class="pill">+42% Reach</div>
+            <div class="pill">+18% CVR</div>
+            <div class="pill">2.4x ROI</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="container" style="max-width:var(--maxw)">
+      <h2 id="features-title" style="margin:0 0 18px;font-size:28px">How the 3-Day Sprint Works — Clear & Measurable</h2>
+      <p style="color:var(--muted);margin-bottom:22px;max-width:820px">We apply a compact, battle-tested process designed for speed and impact: audit, activate, optimize. Each step links to a measurable outcome so you always know the value.</p>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop&s=1" alt="Audit and plan"></div>
+          <h3>Day 1 — Audit & Plan</h3>
+          <p>We analyze your funnel, pinpoint high-leverage wins, and build a focused plan you can execute immediately.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?q=80&w=1200&auto=format&fit=crop&s=1" alt="Execution"></div>
+          <h3>Day 2 — Execute</h3>
+          <p>We activate quick-win campaigns: creative updates, targeted ads, landing tweaks — all tracked in real time.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop&s=1" alt="Results & optimize"></div>
+          <h3>Day 3 — Optimize & Report</h3>
+          <p>We optimize based on early signals, deliver a results dashboard, and hand you a growth playbook to scale further.</p>
+        </article>
+      </div>
+
+      <!-- brand stats -->
+      <div id="stats" style="margin-top:28px">
+        <div class="statswrap" aria-hidden="false">
+          <div class="stat">
+            <h4 id="counter-clients">0</h4>
+            <p>Clients Accelerated</p>
+          </div>
+          <div class="stat">
+            <h4 id="counter-winrate">0%</h4>
+            <p>Average Performance Lift</p>
+          </div>
+          <div class="stat">
+            <h4 id="counter-sat">0%</h4>
+            <p>Client Satisfaction</p>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:12px;color:var(--muted);font-size:13px">Numbers update during your session — real-world averages from prior sprints.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax -->
+  <div class="parallax" aria-hidden="true">
+    <div class="panel">From confusion to clarity — your growth story begins in 3 days.</div>
+  </div>
+
+  <!-- CTA / Signup -->
+  <section class="cta-section" aria-labelledby="cta-head">
+    <div class="cta-box">
+      <div class="cta-left">
+        <h3 id="cta-head">Ready to try the 3-day growth sprint?</h3>
+        <p class="small-note">No credit card • Personalized onboarding • Limited weekly slots</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <div class="cta-form">
+          <input id="lead-email" type="email" placeholder="Your work email" aria-label="Email for trial" />
+          <button class="btn-primary" onclick="submitForm('cta')">Claim Free Trial</button>
+        </div>
+        <div id="cta-msg" class="small-note" style="text-align:right;color:var(--muted)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating CTA -->
+  <button class="floating-cta" id="floatCta" onclick="openForm('float')">
+    ✨ <span>Claim 3-Day Trial</span>
+  </button>
+
+  <!-- Modal (form) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Claim your free 3-day trial</h3>
+      <p id="modalSub">Enter a few details — we'll be in touch with onboarding and next steps.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <input id="modalName" type="text" placeholder="Full name" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf3ff" />
+        <input id="modalEmail" type="email" placeholder="Work email" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf3ff" />
+      </div>
+      <div id="modalNote" style="color:var(--muted);font-size:13px;margin-top:12px">We'll use this to schedule a 15-minute onboarding call after the sprint.</div>
+      <div style="margin-top:16px;display:flex;gap:8px;justify-content:center">
+        <button class="btn-primary" onclick="submitForm('modal')">Claim My Trial</button>
+        <button class="btn-ghost" onclick="closeModal()" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="successBackdrop" aria-hidden="true">
+    <div class="modal">
+      <h3>You're booked 🎉</h3>
+      <p>Thanks — your 3-day sprint is reserved. Check your inbox for onboarding details.</p>
+      <div style="margin-top:12px"><button class="btn-primary" onclick="closeSuccess()">Close</button></div>
+    </div>
+  </div>
+
+  <footer style="padding:32px 20px;text-align:center;color:var(--muted);font-size:13px">© DigiChakra360 • Privacy • Terms</footer>
+
+  <!-- ---------- Scripts ---------- -->
+  <script>
+    /* ---------- Helpers ---------- */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    /* ---------- Scroll progress ---------- */
+    const progress = $('#progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const percent = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+      // show floating CTA after scroll threshold
+      const floatCta = document.getElementById('floatCta');
+      if (h.scrollTop > 400) floatCta.style.display = 'flex'; else floatCta.style.display = 'none';
+    });
+
+    /* ---------- Scroll-reveal (simple) ---------- */
+    const revealOnScroll = () => {
+      const reveals = document.querySelectorAll('.card, .stat, .hero-card, .cta-box, .parallax .panel');
+      const windowH = window.innerHeight;
+      reveals.forEach(node => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < windowH - 80) node.style.transform = 'translateY(0)', node.style.opacity = '1', node.style.transition = 'all 600ms cubic-bezier(.2,.9,.2,1)';
+        else node.style.transform = 'translateY(10px)', node.style.opacity = '0';
+      });
+    };
+    window.addEventListener('load', revealOnScroll);
+    window.addEventListener('scroll', revealOnScroll);
+
+    /* ---------- Counters (animate once) ---------- */
+    let countersRun = false;
+    const runCounters = () => {
+      if (countersRun) return;
+      const st = $('#stats').getBoundingClientRect().top;
+      if (st < window.innerHeight - 120) {
+        countersRun = true;
+        animateCount('#counter-clients', 120, 1500);
+        animateCount('#counter-winrate', 45, 1500, '%');
+        animateCount('#counter-sat', 98, 1500, '%');
+      }
+    };
+    window.addEventListener('scroll', runCounters);
+    runCounters();
+
+    function animateCount(selector, to, duration = 1200, suffix = '') {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const start = 0;
+      const startTime = performance.now();
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const value = Math.floor(progress * (to - start) + start);
+        el.textContent = value + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    /* ---------- Form handling (simulated) ---------- */
+    function openForm(source) {
+      document.getElementById('modalBackdrop').style.display = 'flex';
+      // If open from hero, prefill something if needed
+      if (source === 'hero') {
+        $('#modalName').focus();
+      }
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+    function closeSuccess() {
+      document.getElementById('successBackdrop').style.display = 'none';
+    }
+
+    function openFormFromFloating() { openForm('float'); }
+
+    function submitForm(origin) {
+      // determine inputs
+      let name, email;
+      if (origin === 'modal') {
+        name = $('#modalName').value.trim();
+        email = $('#modalEmail').value.trim();
+      } else if (origin === 'cta') {
+        name = '—';
+        email = $('#lead-email').value.trim();
+      } else if (origin === 'hero') {
+        name = $('#modalName').value.trim();
+        email = $('#modalEmail').value.trim();
+      } else if (origin === 'float') {
+        name = $('#modalName').value.trim();
+        email = $('#modalEmail').value.trim();
+      } else {
+        email = $('#lead-email') ? $('#lead-email').value.trim() : '';
+      }
+
+      // validation
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        if (origin === 'modal') { $('#modalNote').textContent = 'Please enter a valid work email.'; $('#modalNote').style.color = '#ffb3c6'; }
+        else { $('#cta-msg').textContent = 'Please enter a valid email.'; $('#cta-msg').style.color = '#ffb3c6'; }
+        return;
+      }
+
+      // simulate submit
+      if (origin === 'modal') { $('#modalNote').textContent = 'Processing...'; $('#modalNote').style.color = varColor('--muted'); }
+      else { $('#cta-msg').textContent = 'Processing...'; $('#cta-msg').style.color = varColor('--muted'); }
+
+      // fake network
+      setTimeout(() => {
+        // close modal if open
+        closeModal();
+        // show success modal
+        document.getElementById('successBackdrop').style.display = 'flex';
+        // reset inputs lightly
+        if ($('#lead-email')) $('#lead-email').value = '';
+        if ($('#modalEmail')) $('#modalEmail').value = '';
+        if ($('#modalName')) $('#modalName').value = '';
+        if (origin !== 'modal') $('#cta-msg').textContent = '';
+      }, 1000);
+    }
+
+    function varColor(name) { return getComputedStyle(document.documentElement).getPropertyValue(name) || '#9aa4bd'; }
+
+    /* ---------- Simple accessibility - close on ESC ---------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal(); closeSuccess();
+      }
+    });
+
+    /* ---------- small helpers ---------- */
+    function scrollToCTASimple(){ document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}); }
+
+    // Ensure floating CTA opens modal
+    document.getElementById('floatCta').addEventListener('click', openForm);
+
+    // initial UI tweaks after DOM load
+    window.addEventListener('load', () => {
+      // set default transforms for revealable items
+      $$('.card, .hero-card, .stat, .parallax .panel, .cta-box').forEach(n => { n.style.opacity = '0'; n.style.transform = 'translateY(12px)'; });
+      // hide floating CTA initially
+      document.getElementById('floatCta').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
+
